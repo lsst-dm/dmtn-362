@@ -39,14 +39,25 @@ Absent other variability, these sources will have constant difference image flux
 % In difference images, these will appear as dipoles with positive and negative lobes.
 % The `isDiplole` flag may be used to efficiently remove such sources, which are also typically given lower scores by Real/Bogus.
 % Users interested in proper motions may make use of the dipole fit parameters and the template epoch information provided.
-We find that many new dipoles detected in Rubin-DECam difference images, including those with high reliability scores, are not transients or artefacts of subtraction, but rather represent true astrophysical motion of stars. The DECam templates are built from exposures taken about a decade before the Rubin visits, so any star whose proper motion over that interval is comparable to the PSF width leaves a dipole in the difference images. We crossmatched all \texttt{diaSources} from the Rubin-DECam difference images to Gaia DR3 and selected those with a successful dipole fit and a Gaia proper motion, giving 46 dipoles. The measured dipole length, \newline $\texttt{ip\_diffim\_DipoleFit\_separation}$ (or $\texttt{dipoleLength}$ in the APDB), agrees with the expected displacement of the star, Gaia proper motion multiplied by the interval between the epoch of the DECam template and the current Rubin image ($\approx$10.62 years), in magnitude (figure \ref{fig:gaia_pms}) as well as in direction. Thus, we recommend that the users interested in extragalactic transients or variable stars to make use of the Gaia proper motion catalog to identify and remove stars that will lead to dipoles.
+We find that many new dipoles detected in Rubin-DECam difference images, including those with high reliability scores, are not transients or artefacts of subtraction, but rather represent true astrophysical motion of stars. The DECam templates are built from exposures taken about a decade before the Rubin visits, so any star whose proper motion over that interval is comparable to the PSF width leaves a dipole in the difference images. We crossmatched all \texttt{diaSources} from the Rubin-DECam difference images to Gaia DR3 and selected those with a successful dipole fit and a Gaia proper motion, giving 46 dipoles. The measured dipole length, \newline $\texttt{ip\_diffim\_DipoleFit\_separation}$ (or $\texttt{dipoleLength}$ in the APDB), agrees with the expected displacement of the star, Gaia proper motion multiplied by the interval between the epoch of the DECam template and the current Rubin image ($\approx$10.62 years), in magnitude as well as in direction (figure \ref{fig:gaia_pms}). Thus, we recommend that the users interested in extragalactic transients or variable stars to make use of the Gaia proper motion catalog to identify and remove stars that will lead to dipoles.
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.65\linewidth]{figures/gaia_pms.png}
-    \caption{The comparison of dipole separation measured by the pipeline dipole fit and the displacement expected from Gaia DR3 proper motion over the template-to-science interval of $\approx$10.62 years, for 46 DiaSources classified as dipoles and matched to Gaia stars with measured proper motions from one CCD difference image. The error bars show the errors on the proper motions and dipole separations obtained via error propagation from the errors on their individual components.
-    }
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(a)}\\[2pt]
+        \includegraphics[width=\linewidth]{figures/gaia_pms.png}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(b)}\\[2pt]
+        \includegraphics[width=\linewidth]{figures/gaia_pms_direction.png}
+    \end{minipage}
+    \caption{Comparison of the dipole properties measured by the pipeline dipole fit with the expectation from Gaia DR3 proper motions, for 46 DiaSources classified as dipoles and matched to Gaia stars with measured proper motions, from one CCD difference image. In both panels the horizontal axis is the expected displacement, the Gaia proper motion multiplied by the template-to-science interval of $\approx$10.62 years.
+    \textbf{(a)}~Magnitude: the dipole separation measured by the pipeline dipole fit versus the expected displacement. The error bars show the errors on the proper motions and dipole separations obtained via error propagation from the errors on their individual components.
+    \textbf{(b)}~Direction: the difference between the position angle of the dipole, taken from the negative to the positive lobe, and the position angle of the Gaia proper motion. A difference of $0^\circ$ means the dipole points along the proper motion, and $\pm180^\circ$ means it points the opposite way.}
     \label{fig:gaia_pms}
 \end{figure}
+
 
 \subsection{Long-term Variability}
 
